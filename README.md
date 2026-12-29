@@ -180,12 +180,3 @@ php -S localhost:8000
 | `attendance_sessions` | 考勤活动：目标经纬度、允许半径、起止时间、创建者 |
 | `attendance_records` | 打卡记录：学生坐标、距离、状态、定位来源与蓝牙信息字段 |
 | `teacher_locations` | 教师常用位置 |
-
-## 注意事项
-
-- 请勿将 `db.php`（数据库密码）、`vendor/`、`qr_cache/` 提交到仓库，`.gitignore` 已排除这些内容。
-- 数据库密码、教师密码等敏感信息不要写入代码或文档。
-- `attendance_records` 中的 `beacon_id`、`beacon_rssi` 字段目前仅保留在表结构中，打卡接口虽接收对应参数，但 `Attendance::checkIn()` 只写入 `position_source`。
-- `QRService.php` 与 `lib/phpqrcode/` 为历史遗留代码，当前二维码生成流程使用 Composer 安装的 `endroid/qr-code`。
-- `time_debug.php` 为调试页面，生产环境建议删除或限制访问。
-- 项目没有自动化测试或构建脚本；修改 PHP 文件后可用 `php -l 文件名.php` 做语法检查。
