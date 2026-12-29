@@ -1,0 +1,55 @@
+# ============================================================
+# 基于地理位置的班级考勤系统 - Git 忽略规则
+# 以 / 开头的规则相对于本文件所在目录（项目根目录）
+# ============================================================
+
+# ---------- 第三方依赖（可通过 composer install 重新生成） ----------
+/vendor/
+
+# ---------- 运行时生成的缓存文件 ----------
+# 考勤二维码缓存图片，属于运行时产物，可用 tools/cleanup_qr_cache.php 清理
+/qr_cache/
+# 其他缓存
+/cache/
+*.cache
+
+# ---------- 日志 ----------
+*.log
+/logs/
+error_log
+
+# ---------- 本地配置与敏感信息 ----------
+# 数据库连接配置（含账号密码，请勿提交到公开仓库）
+/db.php
+# 如需给他人参考，可改为提交 db.example.php 之类的模板文件
+.env
+.env.*
+!.env.example
+
+# ---------- 临时文件 / 备份 ----------
+*.tmp
+*.temp
+*.bak
+*.orig
+*.save
+*.swp
+*.swo
+*~
+
+# ---------- 操作系统自动生成的文件 ----------
+.DS_Store
+._*
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+desktop.ini
+
+# ---------- 编辑器 / IDE ----------
+.idea/
+.vscode/
+*.iml
+*.code-workspace
+.project
+.settings/
+*.sublime-project
+*.sublime-workspace
