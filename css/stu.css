@@ -1,0 +1,264 @@
+body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: #f5f5f5;
+        }
+
+        .header {
+            background: #4CAF50;
+            color: white;
+            padding: 15px;
+            text-align: center;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 20px auto;
+            padding: 0 15px;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        h2 {
+            color: #333;
+            margin-top: 0;
+        }
+
+        button {
+            background: #4CAF50;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #45a049;
+        }
+
+        button:disabled {
+            background: #cccccc;
+            cursor: not-allowed;
+        }
+
+        .session {
+            border-left: 4px solid #4CAF50;
+            padding-left: 15px;
+            margin-bottom: 15px;
+            position: relative;
+        }
+
+        .session-active {
+            border-left-color: #4CAF50;
+            background-color: #f8fff8;
+        }
+
+        .session-upcoming {
+            border-left-color: #FF9800;
+            background-color: #fff8f0;
+        }
+
+        .session-expired {
+            border-left-color: #f44336;
+            background-color: #fff0f0;
+            opacity: 0.6;
+        }
+
+        .success {
+            background: #dff0d8;
+            color: #3c763d;
+            padding: 10px;
+            border-radius: 4px;
+            margin-bottom: 15px;
+        }
+
+        .error {
+            background: #f2dede;
+            color: #a94442;
+            padding: 10px;
+            border-radius: 4px;
+            margin-bottom: 15px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th,
+        td {
+            padding: 10px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        /* 新增样式 */
+        .distance-info {
+            background: #e7f3ff;
+            border: 1px solid #b8daff;
+            border-radius: 4px;
+            padding: 10px;
+            margin: 10px 0;
+            text-align: center;
+        }
+
+        .distance-ok {
+            background: #d4edda;
+            border-color: #c3e6cb;
+        }
+
+        .distance-far {
+            background: #fff3cd;
+            border-color: #ffeaa7;
+        }
+
+        .distance-very-far {
+            background: #f8d7da;
+            border-color: #f5c6cb;
+        }
+
+        .location-status {
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .checkin-section {
+            text-align: center;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid #eee;
+        }
+
+        .debug-info {
+            background: #f8f9fa;
+            border-left: 4px solid #007bff;
+            padding: 10px;
+            margin-bottom: 15px;
+            font-size: 14px;
+            color: #6c757d;
+        }
+
+        .loading {
+            color: #6c757d;
+            font-style: italic;
+        }
+
+        .checkin-success {
+            color: #28a745;
+        }
+
+        .checkin-error {
+            color: #dc3545;
+        }
+
+        /* 在现有的CSS中添加 */
+        #reauthorize-btn {
+            transition: all 0.3s ease;
+        }
+
+        #reauthorize-btn:hover {
+            background: #e0a800 !important;
+            transform: translateY(-1px);
+        }
+
+        /* 确保消息框有足够的z-index */
+        #global-message {
+            z-index: 10000;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        /* 移动端优化的CSS */
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 10px;
+                margin: 10px auto;
+            }
+
+            .card {
+                padding: 15px;
+                margin-bottom: 15px;
+            }
+
+            .header {
+                padding: 10px 15px;
+            }
+
+            .header h1 {
+                font-size: 1.5rem;
+            }
+
+            .header p {
+                font-size: 0.9rem;
+            }
+
+            /* 移动端按钮优化 */
+            button {
+                padding: 12px 20px;
+                font-size: 16px;
+                /* 防止iOS缩放 */
+                min-height: 44px;
+                /* 触摸友好的最小高度 */
+            }
+
+            /* 移动端表单优化 */
+            input[type="text"],
+            input[type="number"],
+            input[type="datetime-local"],
+            select {
+                padding: 12px;
+                font-size: 16px;
+                /* 防止iOS缩放 */
+            }
+
+            /* 移动端消息框优化 */
+            #global-message {
+                width: 95%;
+                max-width: 95%;
+                left: 2.5%;
+                transform: none;
+                padding: 15px;
+            }
+
+            /* 移动端表格优化 */
+            table {
+                font-size: 14px;
+            }
+
+            th,
+            td {
+                padding: 8px 5px;
+            }
+
+            /* 移动端调试信息优化 */
+            .debug-info {
+                font-size: 12px;
+                padding: 8px;
+            }
+
+            /* 移动端距离信息优化 */
+            .distance-info {
+                padding: 12px;
+                font-size: 14px;
+            }
+        }
+
+        /* 触摸设备优化 */
+        @media (hover: none) and (pointer: coarse) {
+            button:hover {
+                background: inherit;
+                /* 移除移动端hover效果 */
+            }
+
+            button:active {
+                transform: scale(0.98);
+                /* 添加按压反馈 */
+            }
+        }
